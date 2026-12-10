@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <fstream>
 bool isTargetSafe(std::string target) {
     for (char c : target) {
         bool isLetter = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -12,10 +13,17 @@ bool isTargetSafe(std::string target) {
     }
     return true;
 }
+void writeLog(std::string message) {
+    std::ofstream logFile("security_log.txt", std::ios::app);
+    if (logFile.is_open()) {
+        logFile << message << "\n";
+        logFile.close();
+    }
+}
 int main() {
     std::string target;
 
-    std::cout << "=== NetChecker v0.3 (Secure) ===\n";
+    std::cout << "=== NetChecker v0.4 (Secure) ===\n";
 
     while (true) {
     
@@ -29,7 +37,9 @@ int main() {
 
     if(!isTargetSafe(target)) {
         std::cout << "[ALERT] Dangerout symbol detected! Blocked.\n";
+        writeLog("[BLOCKED] Dangerous input: " + target);
     } else {
+        writeLog("[OK] Pinged target: " + target);
     std::string command = "Ping -n 2 " + target;
     system(command.c_str());
     break;
